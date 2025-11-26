@@ -1,0 +1,9 @@
+Flask
+Flask-CORS
+numpy
+opencv-python
+pytesseract
+deep-translator
+Pillow
+scikit-image
+translate

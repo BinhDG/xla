@@ -1,15 +1,22 @@
 import React from 'react';
-import Translator from './components/Translator';
-import './App.css';
-
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import OCRPage from './pages/OCRPage';
+import './App.css'; // Import CSS toàn cục
+import EnhancePage from './pages/EnhancePage';
+import AnimalPage from './pages/AnimalPage';
 function App() {
   return (
-    <div className="App">
-      <h1 style={{ textAlign: 'center', margin: '20px', color: '#2c3e50', fontSize: '28px' }}>
-        Dịch Văn Bản Từ Ảnh
-      </h1>
-      <Translator />
-    </div>
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/ocr" element={<OCRPage />} />
+          <Route path="/enhance" element={<EnhancePage />} />
+          <Route path="/animal" element={<AnimalPage />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 

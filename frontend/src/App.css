@@ -1,5 +1,169 @@
+/* --- Cấu hình chung --- */
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(to bottom, #f0f2f5, #ffffff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* --- Trang Home (HomePage) --- */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.home-header h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.home-header p {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+}
+
+/* Grid chứa các chức năng */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* Thẻ chức năng (Card) */
+.feature-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #eee;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-color: #3498db;
+}
+
+.feature-card .icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  margin: 10px 0;
+  color: #2c3e50;
+}
+
+.feature-card p {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+/* Card bị vô hiệu hóa (Sắp ra mắt) */
+.feature-card.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #fafafa;
+}
+
+.feature-card.disabled:hover {
+  transform: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-color: #eee;
+}
+
+/* --- Trang OCR (OCRPage) --- */
+.page-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Nút quay về Home */
+.back-button {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #3498db;
+  font-weight: 600;
+  padding: 8px 15px;
+  border: 1px solid #3498db;
+  border-radius: 5px;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background-color: #3498db;
+  color: white;
+}
+
+/* --- Style cho EnhancePage --- */
+.upload-btn {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    transition: background 0.3s;
+}
+.upload-btn:hover { background-color: #2980b9; }
+
+.compare-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.image-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 45%;
+}
+
+.image-box img {
+    max-width: 100%;
+    border-radius: 5px;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+.arrow {
+    font-size: 2rem;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.download-btn {
+    display: block;
+    margin-top: 10px;
+    text-decoration: none;
+    background: #27ae60;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
 }

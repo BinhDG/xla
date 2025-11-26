@@ -3,8 +3,10 @@ from flask_cors import CORS
 import os
 from werkzeug.utils import secure_filename
 from translate import Translator
-
+from deep_translator import GoogleTranslator
 from ocr import extract_text_from_image
+from animal_detect import predict_animal
+from enhance import sharpen_image_process
 import requests
 # venv\Scripts\activate
 app = Flask(__name__)
@@ -24,7 +26,8 @@ def translate_text(text, target_lang='vi'):
         return text
 
     try:
-        translator = Translator(to_lang=target_lang)
+        # Sử dụng GoogleTranslator từ deep_translator mạnh hơn và hỗ trợ văn bản dài tốt hơn
+        translator = GoogleTranslator(source='auto', target=target_lang)
         result = translator.translate(text)
         return result
     except Exception as e:
@@ -64,7 +67,56 @@ def ocr_translate():
 
     })
     
+@app.route('/api/enhance-image', methods=['POST'])
+def enhance_image_endpoint():
+    if 'image' not in request.files:
+        return jsonify({"error": "Không có ảnh"}), 400
 
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({"error": "Chưa chọn file"}), 400
+
+    # Lưu ảnh gốc
+    filename = secure_filename(file.filename)
+    filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+    file.save(filepath)
+
+    # Xử lý làm nét ảnh
+    enhanced_filename = sharpen_image_process(filepath)
+    
+    if not enhanced_filename:
+        return jsonify({"error": "Lỗi xử lý ảnh"}), 500
+
+    # Tạo URL để frontend hiển thị
+    original_url = f"http://127.0.0.1:5000/uploads/{filename}"
+    enhanced_url = f"http://127.0.0.1:5000/uploads/{enhanced_filename}"
+
+    return jsonify({
+        "originalUrl": original_url,
+        "enhancedUrl": enhanced_url
+    })
+@app.route('/api/detect-animal', methods=['POST'])
+def detect_animal_endpoint():
+    if 'image' not in request.files:
+        return jsonify({"error": "Không có ảnh"}), 400
+
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({"error": "Chưa chọn file"}), 400
+
+    filename = secure_filename(file.filename)
+    filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+    file.save(filepath)
+
+    # Gọi hàm nhận diện
+    result_text = predict_animal(filepath)
+    
+    image_url = f"http://127.0.0.1:5000/uploads/{filename}"
+
+    return jsonify({
+        "imageUrl": image_url,
+        "result": result_text
+    })
 
 # Phục vụ ảnh đã upload
 @app.route('/uploads/<filename>')
